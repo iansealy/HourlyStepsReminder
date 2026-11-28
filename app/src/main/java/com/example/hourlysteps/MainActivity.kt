@@ -36,6 +36,7 @@ class MainActivity : Activity() {
     private lateinit var dayCount: TextView
     private lateinit var dayMeter: ProgressBar
     private lateinit var dayStatus: TextView
+    private lateinit var todaySteps: TextView
     private lateinit var trackingNotice: LinearLayout
     private lateinit var trackingMessage: TextView
     private lateinit var allowActivity: View
@@ -93,6 +94,14 @@ class MainActivity : Activity() {
             content.section(hour, 16)
             content.section(day, 12)
         }
+
+        content.section(card().apply {
+            section(label(getString(R.string.today_steps), 16f, weight = 700).apply {
+                isAccessibilityHeading = true
+            })
+            todaySteps = label("", 27f, weight = 750)
+            section(todaySteps, 2)
+        }, 12)
 
         content.section(label(getString(R.string.history_title), 23f, weight = 750).apply {
             isAccessibilityHeading = true
@@ -198,6 +207,7 @@ class MainActivity : Activity() {
         dayStatus.text = if (dailyGoalMet) getString(R.string.daily_goal_reached)
             else getString(R.string.today_summary, numbers.format(hourlyTarget))
         dayStatus.setTextColor(if (dailyGoalMet) Palette.green else Palette.muted)
+        todaySteps.text = numbers.format(progress.todaySteps)
 
         history.forEachIndexed { index, row ->
             val day = date.minusDays(index.toLong())

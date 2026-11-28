@@ -12,6 +12,7 @@ A native, offline Android app for Samsung Galaxy Z Fold4 (Android 10+). Uses **t
 - 12 successful hours per calendar day, counted across all 24 hours
 - Notifications only for hours starting 08:00 through 21:00 (08:00–22:00)
 - Today + previous 14 calendar days of successful-hour totals
+- Total recorded steps today, including the current hour and hours below the hourly target
 
 ## Permissions and phone settings
 On first launch, grant Physical Activity and Notifications. For accurate timing, use the **Allow precise reminders** button (Alarms & reminders special access). Samsung battery restrictions may stop monitoring; configure the app as **Unrestricted** under battery settings. Opening the app after reboot may be necessary on newer Android versions.

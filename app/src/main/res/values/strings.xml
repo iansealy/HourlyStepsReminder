@@ -12,6 +12,7 @@
     </plurals>
     <string name="hourly_goal_reached">Hourly goal reached</string>
     <string name="today">Today</string>
+    <string name="today_steps">Steps today</string>
     <string name="today_progress">%1$s / %2$s hours</string>
     <string name="today_summary">Hours with at least %1$s steps</string>
     <string name="daily_goal_reached">Daily goal reached</string>

@@ -14,7 +14,11 @@ class Store(context: Context) {
         private val hourFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HHXXX")
     }
 
-    data class Progress(val currentHourSteps: Int, val successfulHours: Map<String, Int>)
+    data class Progress(
+        val currentHourSteps: Int,
+        val successfulHours: Map<String, Int>,
+        val todaySteps: Long
+    )
 
     private val prefs = context.getSharedPreferences("steps", Context.MODE_PRIVATE)
     var hourlyTarget: Int
@@ -52,7 +56,11 @@ class Store(context: Context) {
             .filter { data.optInt(it) >= target }
             .groupingBy { it.take(10) }
             .eachCount()
-        return Progress(data.optInt(now.format(hourFormatter)), successfulHours)
+        val today = now.toLocalDate().toString()
+        val todaySteps = data.keys().asSequence()
+            .filter { it.take(10) == today }
+            .sumOf { data.optLong(it) }
+        return Progress(data.optInt(now.format(hourFormatter)), successfulHours, todaySteps)
     }
 
     fun registerListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {
